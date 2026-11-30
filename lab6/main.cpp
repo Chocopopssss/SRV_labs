@@ -6,9 +6,8 @@
 #include <thread>
 #include <windows.h>
 
-// ==========================================
-// ПУНКТ 1: Базовая лямбда-корутина
-// ==========================================
+
+// ГЏГ“ГЌГЉГ’ 1: ГЃГ Г§Г®ГўГ Гї Г«ГїГ¬ГЎГ¤Г -ГЄГ®Г°ГіГІГЁГ­Г 
 struct promise;
 
 struct coroutine : std::coroutine_handle<promise>
@@ -25,9 +24,8 @@ struct promise
     void unhandled_exception() {}
 };
 
-// ==========================================
-// ПУНКТ 2: Корутинный прогресс-бар с именем
-// ==========================================
+
+// ГЏГ“ГЌГЉГ’ 2: ГЉГ®Г°ГіГІГЁГ­Г­Г»Г© ГЇГ°Г®ГЈГ°ГҐГ±Г±-ГЎГ Г° Г± ГЁГ¬ГҐГ­ГҐГ¬
 struct promise_type
 {
     int current_value = 0;
@@ -73,7 +71,7 @@ task long_computation(int steps)
     for (int i = 1; i <= steps; ++i)
     {
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
-        co_yield i; // отдаём прогресс
+        co_yield i; // Г®ГІГ¤Г ВёГ¬ ГЇГ°Г®ГЈГ°ГҐГ±Г±
     }
     co_return;
 }
@@ -104,8 +102,8 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    // --- Пункт 1 ---
-    std::cout << "Пункт 1. Вывод числа из корутины: ";
+    // --- ГЏГіГ­ГЄГІ 1 ---
+    std::cout << "ГЏГіГ­ГЄГІ 1. Г‚Г»ГўГ®Г¤ Г·ГЁГ±Г«Г  ГЁГ§ ГЄГ®Г°ГіГІГЁГ­Г»: ";
     coroutine h = [](int i) -> coroutine
         {
             std::cout << i << std::endl;
@@ -116,8 +114,8 @@ int main()
 
     std::cout << std::endl;
 
-    // --- Пункт 2 ---
-    std::cout << "Пункт 2. Прогресс-бар:" << std::endl;
+    // --- ГЏГіГ­ГЄГІ 2 ---
+    std::cout << "ГЏГіГ­ГЄГІ 2. ГЏГ°Г®ГЈГ°ГҐГ±Г±-ГЎГ Г°:" << std::endl;
     constexpr int TOTAL_STEPS = 100;
     auto coro = long_computation(TOTAL_STEPS);
 
