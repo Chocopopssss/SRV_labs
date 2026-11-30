@@ -7,7 +7,7 @@
 #include <windows.h>
 
 
-// ÏÓÍÊÒ 1: Áàçîâàÿ ëÿìáäà-êîðóòèíà
+// ПУНКТ 1: Базовая лямбда-корутина
 struct promise;
 
 struct coroutine : std::coroutine_handle<promise>
@@ -25,7 +25,7 @@ struct promise
 };
 
 
-// ÏÓÍÊÒ 2: Êîðóòèííûé ïðîãðåññ-áàð ñ èìåíåì
+// ПУНКТ 2: Корутинный прогресс-бар с именем
 struct promise_type
 {
     int current_value = 0;
@@ -71,7 +71,7 @@ task long_computation(int steps)
     for (int i = 1; i <= steps; ++i)
     {
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
-        co_yield i; // îòäà¸ì ïðîãðåññ
+        co_yield i; 
     }
     co_return;
 }
@@ -102,7 +102,7 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    // --- Ïóíêò 1 ---
+    // Пункт 1 
     std::cout << "Ïóíêò 1. Âûâîä ÷èñëà èç êîðóòèíû: ";
     coroutine h = [](int i) -> coroutine
         {
@@ -114,7 +114,7 @@ int main()
 
     std::cout << std::endl;
 
-    // --- Ïóíêò 2 ---
+    // Пункт 2
     std::cout << "Ïóíêò 2. Ïðîãðåññ-áàð:" << std::endl;
     constexpr int TOTAL_STEPS = 100;
     auto coro = long_computation(TOTAL_STEPS);
